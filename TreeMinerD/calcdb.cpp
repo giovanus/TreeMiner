@@ -104,29 +104,28 @@ int Dbase_Ctrl_Blk::get_next_trans ()
       return 1;
    }
    else{
-      //fd.seekg(0,ios::cur);
-      //if (fd.tellg() == endpos) readall = 1;
-
-      if ((int)fd.tellg() == endpos-1){
+      int i;
+      if (!(fd >> Cid)){
          readall = 1;
          first = 1;
          return 0;
       }
-      else{
-         int i;
-         fd >> Cid;
-         fd >> Tid;
-         fd >> TransSz;
-         for (i=0; i < TransSz; ++i){
-            fd >> buf[i];
-         }
-         TransAry = buf;
-         cur_buf_pos = 0;
-
-         //cout << "ENDPOS " << fd.tellg() << " " << endpos << endl;
-
-         return 1;
+      fd >> Tid;
+      fd >> TransSz;
+      if (TransSz > buf_size){
+         delete [] buf;
+         buf_size = TransSz;
+         buf = new int[buf_size];
       }
+      for (i=0; i < TransSz; ++i){
+         fd >> buf[i];
+      }
+      TransAry = buf;
+      cur_buf_pos = 0;
+
+      //cout << "ENDPOS " << fd.tellg() << " " << endpos << endl;
+
+      return 1;
    }
    
 }

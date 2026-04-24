@@ -20,7 +20,7 @@ private:
    int * buf;
    int cur_blk_size; 
    int cur_buf_pos;
-   int endpos;
+   streampos endpos;
    char readall;   
    static int *PvtTransAry;
    
